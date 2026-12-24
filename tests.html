@@ -1,0 +1,23 @@
+<!doctype html><title>PrivacyBox tests</title>
+<input id=file><button id=sample></button><button id=undo></button><button id=save></button>
+<span id=hint></span><span id=statusText></span><canvas id=board></canvas><output id=result>Running</output>
+<script src="app.js"></script><script>
+(async()=>{
+  let n=0
+  function check(ok){if(!ok)throw Error('failure '+(n+1)); result.textContent=++n+' passed'}
+  sample.click()
+  check(save.disabled)
+  boxes.push(rectangle([20.2,20.2],[1.5,1.5]))
+  render()
+  const image=await createImageBitmap(await png())
+  ctx.clearRect(0,0,860,260)
+  ctx.drawImage(image,0,0)
+  const pixel=x=>String(ctx.getImageData(x,1,1,1).data)
+  check(pixel(1)==='0,0,0,255' && pixel(20)==='0,0,0,255')
+  check(pixel(21)==='255,255,255,255')
+  undo.click()
+  check(pixel(1)==='255,255,255,255')
+  await load(new Blob(['bad'],{type:'image/png'}))
+  check(board.hidden && save.disabled)
+})().catch(e=>result.textContent=String(e))
+</script>

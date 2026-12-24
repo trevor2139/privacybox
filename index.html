@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src blob: data:; style-src 'unsafe-inline'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PrivacyBox</title>
+<style>
+body{margin:5vh auto;width:min(92%,1060px);background:#111825;color:#eef3ff;font:16px/1.6 system-ui}
+small{color:#7be1cd;letter-spacing:.16em}h1{font-size:clamp(36px,5vw,60px);margin:8px 0;letter-spacing:-.05em}
+nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:24px 0}
+button,input::file-selector-button{background:#28364b;color:white;padding:12px 17px;border:0;border-radius:10px;cursor:pointer;font:bold 15px system-ui}
+#save{background:#83efd4;color:#102733;margin-left:auto}button:disabled{opacity:.45}
+main{background:#202c40;border:1px dashed #63718b;border-radius:16px;padding:16px;min-height:240px;display:grid;place-items:center}
+canvas{max-width:100%;touch-action:none;cursor:crosshair}output{display:block;margin-top:16px;color:#b3c7df}
+</style>
+<small>LOCAL ONLY / SCREENSHOT EDITOR</small>
+<h1>PrivacyBox</h1>
+Drag over sensitive details. Leave a margin around each one.
+<nav><input type=file id=file aria-label="Screenshot" accept="image/png,image/jpeg,image/webp">
+<button id=sample>Try example</button><button disabled id=undo>Undo</button>
+<button disabled id=save>Export PNG ↓</button></nav>
+<main><span id=hint>Choose a PNG, JPEG or WebP to begin</span><canvas hidden id=board></canvas></main>
+<output id=statusText aria-live=polite></output>
+<script src="app.js"></script></html>
